@@ -1,1 +1,249 @@
-<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/Slap-xr/"><title>Slap Tag XR</title><a href="/Slap-xr/">Slap Tag XR</a>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slap Tag XR — Juego de monos en realidad virtual</title>
+<meta name="description" content="Slap Tag XR: juego multijugador de monos en VR para Meta Quest. Corre con tus manos, columpiate en cuerdas, juega a las atrapadas y al modo monstruo con tus amigos.">
+<meta property="og:title" content="Slap Tag XR">
+<meta property="og:description" content="Conviértete en un mono y corre con tus propias manos. Juego multijugador de VR para Meta Quest.">
+<meta property="og:image" content="https://matiasnicolasmacedagarcia-ai.github.io/img/portada.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/icono.png">
+<meta name="theme-color" content="#2e7d32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #2e7d32; --verde2: #43a047; --verde-claro: #e8f5e3; --cafe: #4a3220; --cafe2: #6b4a2b;
+    --oro: #ffc61a; --naranja: #ff8a00; --cielo: #4fb3ff; --arena: #f3d6a2; --texto: #22301f;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: 'Nunito', system-ui, sans-serif; color: var(--texto); background: #fbfdf9; line-height: 1.55; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+  h1, h2, h3, .marca { font-family: 'Lilita One', 'Nunito', sans-serif; font-weight: 400; letter-spacing: 0.5px; }
+
+  /* barra */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(251,253,249,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid #e3eedf; }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .marca { display: flex; align-items: center; gap: 10px; font-size: 24px; text-decoration: none; color: var(--cafe); }
+  .marca img { width: 40px; height: 40px; border-radius: 10px; }
+  nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; font-weight: 800; font-size: 15px; }
+  nav ul a { text-decoration: none; color: #4b5d47; }
+  nav ul a:hover { color: var(--verde); }
+  @media (max-width: 760px) { nav ul { display: none; } }
+
+  /* portada */
+  .hero { position: relative; background: linear-gradient(180deg, #4fb3ff 0%, #a8e0ff 60%, #e7f7d8 100%); overflow: hidden; }
+  .hero-img { width: 100%; aspect-ratio: 10 / 3; object-fit: cover; }
+  @media (max-width: 700px) { .hero-img { aspect-ratio: 16 / 9; } }
+  .hero-text { padding: 28px 0 56px; text-align: center; background: linear-gradient(180deg, #3f8f3a, #2e7d32); color: #fff; }
+  .hero-text p.lema { font-size: clamp(20px, 2.6vw, 28px); font-weight: 800; margin: 0 0 22px; }
+  .botones { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 30px; border-radius: 999px; font-weight: 800; font-size: 19px; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-oro { background: linear-gradient(180deg, #ffe082, var(--oro)); color: #3a1d0a; box-shadow: 0 6px 0 #c98a00; }
+  .btn-oro:hover { box-shadow: 0 8px 0 #c98a00; }
+  .btn-claro { background: rgba(255,255,255,0.16); color: #fff; border: 2px solid rgba(255,255,255,0.6); }
+  .nota { margin-top: 16px; font-size: 15px; opacity: 0.9; }
+
+  section { padding: 72px 0; }
+  section h2 { font-size: clamp(32px, 4vw, 44px); color: var(--verde); margin: 0 0 10px; text-align: center; }
+  section .sub { text-align: center; max-width: 640px; margin: 0 auto 40px; font-size: 18px; color: #4b5d47; }
+
+  /* cómo se juega */
+  .pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .paso { background: #fff; border: 2px solid #e3eedf; border-radius: 22px; padding: 26px; text-align: center; }
+  .paso .num { width: 56px; height: 56px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center; font-family: 'Lilita One'; font-size: 28px; color: #fff; background: var(--verde2); }
+  .paso h3 { margin: 0 0 6px; font-size: 24px; color: var(--cafe); }
+  .paso p { margin: 0; color: #4b5d47; }
+  @media (max-width: 860px) { .pasos { grid-template-columns: 1fr; } }
+
+  /* mundos */
+  .mundos { background: var(--verde-claro); }
+  .tarjetas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .tarjeta { background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 6px 24px rgba(46,125,50,0.10); }
+  .tarjeta img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+  .tarjeta .cuerpo { padding: 20px 22px 24px; }
+  .tarjeta h3 { margin: 0 0 6px; font-size: 26px; color: var(--cafe); }
+  .tarjeta p { margin: 0; color: #4b5d47; }
+  .etiqueta { display: inline-block; margin-bottom: 8px; padding: 3px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; }
+  @media (max-width: 760px) { .tarjetas { grid-template-columns: 1fr; } }
+
+  /* modos */
+  .modos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .modo { border-radius: 22px; padding: 28px; color: #fff; }
+  .modo h3 { margin: 0 0 8px; font-size: 28px; }
+  .modo p { margin: 0; opacity: 0.95; }
+  .modo .emoji { font-size: 42px; line-height: 1; margin-bottom: 10px; }
+  .m1 { background: linear-gradient(160deg, #43a047, #2e7d32); }
+  .m2 { background: linear-gradient(160deg, #8e44ad, #4a235a); }
+  .m3 { background: linear-gradient(160deg, #ff9800, #e65100); }
+  @media (max-width: 860px) { .modos { grid-template-columns: 1fr; } }
+
+  /* extras */
+  .extras { background: #fff7e6; }
+  .lista { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 32px; max-width: 940px; margin: 0 auto; }
+  .item { display: flex; gap: 14px; align-items: flex-start; }
+  .item .ico { flex: none; width: 52px; height: 52px; border-radius: 16px; background: #fff; display: grid; place-items: center; font-size: 28px; box-shadow: 0 4px 14px rgba(201,138,0,0.15); }
+  .item h3 { margin: 2px 0 2px; font-size: 22px; color: var(--cafe); }
+  .item p { margin: 0; color: #5a5040; }
+  @media (max-width: 760px) { .lista { grid-template-columns: 1fr; } }
+
+  /* galería */
+  .galeria { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+  .galeria a { border-radius: 16px; overflow: hidden; display: block; box-shadow: 0 4px 18px rgba(0,0,0,0.10); }
+  .galeria a:nth-child(1), .galeria a:nth-child(2) { grid-column: span 3; }
+  .galeria a:nth-child(n+3) { grid-column: span 2; }
+  .galeria img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; transition: transform .25s; }
+  .galeria a:hover img { transform: scale(1.04); }
+  @media (max-width: 760px) { .galeria { grid-template-columns: 1fr; } .galeria a { grid-column: auto !important; } }
+
+  /* jugar */
+  .jugar { text-align: center; background: linear-gradient(180deg, #2e7d32, #1b5e20); color: #fff; }
+  .jugar h2 { color: #fff; }
+  .jugar .sub { color: #e0f2dc; }
+  .jugar .mono { width: 150px; margin: 0 auto 10px; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.3)); }
+  .requisitos { margin: 26px auto 0; max-width: 620px; font-size: 15px; color: #d7ecd3; }
+
+  footer { background: #1b2a18; color: #b9c9b4; padding: 34px 0; font-size: 15px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
+  footer a { color: #e0f2dc; }
+  footer nav { all: unset; display: flex; gap: 20px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="marca" href="#"><img src="img/icono.png" alt="">Slap Tag XR</a>
+    <ul>
+      <li><a href="#como">Cómo se juega</a></li>
+      <li><a href="#mundos">Mundos</a></li>
+      <li><a href="#modos">Modos</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#jugar">Jugar</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <picture><source media="(max-width: 700px)" srcset="img/portada.jpg">
+  <img class="hero-img" src="img/hero.jpg" alt="Un mono columpiándose de una cuerda junto a una casita del árbol, con montañas del desierto al fondo"></picture>
+  <div class="hero-text">
+    <div class="wrap">
+      <p class="lema">Conviértete en un mono y corre con tus propias manos.</p>
+      <div class="botones">
+        <a class="btn btn-oro" href="/Slap-xr/">🐒 Jugar ahora en VR</a>
+        <a class="btn btn-claro" href="#como">¿Cómo se juega?</a>
+      </div>
+      <p class="nota">Gratis en el navegador de tu Meta Quest · Pronto en la Meta Horizon Store</p>
+    </div>
+  </div>
+</header>
+
+<section id="como">
+  <div class="wrap">
+    <h2>Cómo se juega</h2>
+    <p class="sub">No hay joystick para caminar: te mueves empujándote con las manos, como un mono de verdad.</p>
+    <div class="pasos">
+      <div class="paso"><div class="num">1</div><h3>Empuja</h3><p>Apoya las manos en el suelo, las paredes o los árboles y empújate para avanzar.</p></div>
+      <div class="paso"><div class="num">2</div><h3>Trepa y salta</h3><p>Entre más rápido muevas los brazos, más lejos llegas. Sube a las plataformas y a los techos.</p></div>
+      <div class="paso"><div class="num">3</div><h3>Juega con amigos</h3><p>Crea una sala con un código en la computadora gamer y compártelo para jugar juntos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="mundos" class="mundos">
+  <div class="wrap">
+    <h2>Explora mundos</h2>
+    <p class="sub">Empiezas en una casita del árbol. Cruza los puentes colgantes y entra a los portales.</p>
+    <div class="tarjetas">
+      <article class="tarjeta">
+        <img src="img/captura1.jpg" alt="Monos en un puente colgante junto a la casita del árbol" loading="lazy">
+        <div class="cuerpo"><span class="etiqueta" style="background:#e3f3df;color:#2e7d32">🌳 Inicio</span><h3>El Parque</h3><p>La casita del árbol, 18 árboles con plataformas para trepar y puentes que llevan a otros mapas.</p></div>
+      </article>
+      <article class="tarjeta">
+        <img src="img/captura2.jpg" alt="Monos dentro de una tienda de cosméticos rosa con vitrinas de skins" loading="lazy">
+        <div class="cuerpo"><span class="etiqueta" style="background:#fde4f2;color:#c2185b">🏙️ Portal izquierdo</span><h3>La Ciudad</h3><p>Calles y edificios para escalar, y una tienda de cosméticos enorme donde compras skins con tus monedas.</p></div>
+      </article>
+      <article class="tarjeta">
+        <img src="img/captura3.jpg" alt="Arcos de madera con cuerdas en el desierto y montañas al fondo" loading="lazy">
+        <div class="cuerpo"><span class="etiqueta" style="background:#fbebd0;color:#a0522d">🏜️ Portal derecho</span><h3>El Desierto</h3><p>Montañas gigantes y casi 200 cuerdas para columpiarte de una a otra con el grip.</p></div>
+      </article>
+      <article class="tarjeta">
+        <img src="img/captura4.jpg" alt="Lluvia de tacos sobre el parque y el texto ¡A jugar! en el cielo" loading="lazy">
+        <div class="cuerpo"><span class="etiqueta" style="background:#fff2cc;color:#9a6a00">🎉 Sorpresas</span><h3>Fiestas y sorpresas</h3><p>Los moderadores pueden poner texto en el cielo, mapa arcoíris y hasta una lluvia de tacos para todos.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="modos">
+  <div class="wrap">
+    <h2>Modos de juego</h2>
+    <p class="sub">Elígelos en la computadora gamer de la casita.</p>
+    <div class="modos">
+      <div class="modo m1"><div class="emoji">🏃</div><h3>Atrapadas</h3><p>Uno la trae. Toca a otro jugador para pasársela antes de que se acabe el tiempo.</p></div>
+      <div class="modo m2"><div class="emoji">👹</div><h3>Modo Monstruo</h3><p>Uno es el monstruo y tiene 2 minutos para atrapar a todos en los Backrooms.</p></div>
+      <div class="modo m3"><div class="emoji">🌀</div><h3>Backrooms</h3><p>Pasillos infinitos de varios niveles con luces que parpadean… si te atreves.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="extras">
+  <div class="wrap">
+    <h2>Mucho más</h2>
+    <p class="sub">Cosas para hacer cuando no estás corriendo.</p>
+    <div class="lista">
+      <div class="item"><div class="ico">🎨</div><div><h3>12 skins de animales</h3><p>Perro, gato, panda, zorro, tigre, dragón y más. Cambia también tu color y tu nombre.</p></div></div>
+      <div class="item"><div class="ico">🪙</div><div><h3>Monedas diarias</h3><p>Entra cada día por tus monedas y busca la moneda escondida en cada mapa.</p></div></div>
+      <div class="item"><div class="ico">📏</div><div><h3>Chiquito o gigante</h3><p>Usa el joystick derecho para cambiar tu tamaño cuando quieras.</p></div></div>
+      <div class="item"><div class="ico">📷</div><div><h3>Live cam</h3><p>Toma fotos y graba videos con tu voz desde 8 ángulos, o suelta la cámara para que flote.</p></div></div>
+      <div class="item"><div class="ico">💥</div><div><h3>Golpes exagerados</h3><p>Partículas, empujones y monos que se desarman unos segundos, con vibración en los mandos.</p></div></div>
+      <div class="item"><div class="ico">🛡️</div><div><h3>Salas con moderación</h3><p>Los moderadores pueden sacar de la sala a quien moleste.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="wrap">
+    <h2>Galería</h2>
+    <p class="sub">Capturas del juego.</p>
+    <div class="galeria">
+      <a href="img/captura1.jpg"><img src="img/captura1.jpg" alt="Puente colgante y casita del árbol" loading="lazy"></a>
+      <a href="img/captura2.jpg"><img src="img/captura2.jpg" alt="Tienda de cosméticos en la ciudad" loading="lazy"></a>
+      <a href="img/captura3.jpg"><img src="img/captura3.jpg" alt="Cuerdas en el desierto" loading="lazy"></a>
+      <a href="img/captura4.jpg"><img src="img/captura4.jpg" alt="Lluvia de tacos" loading="lazy"></a>
+      <a href="img/captura5.jpg"><img src="img/captura5.jpg" alt="Live cam en modo selfie" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
+<section id="jugar" class="jugar">
+  <div class="wrap">
+    <img class="mono" src="img/mono.png" alt="">
+    <h2>¿Listo para ser mono?</h2>
+    <p class="sub">Abre esta página en el navegador de tu Meta Quest y toca el botón.</p>
+    <div class="botones"><a class="btn btn-oro" href="/Slap-xr/">🐒 Jugar ahora en VR</a></div>
+    <p class="requisitos">Se juega en Meta Quest con los mandos. Juega en un espacio libre de obstáculos y con la correa de los mandos puesta.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Slap Tag XR</span>
+    <nav>
+      <a href="/Slap-xr/">Jugar</a>
+      <a href="privacidad.html">Política de privacidad</a>
+      <a href="https://github.com/matiasnicolasmacedagarcia-ai/Slap-xr/issues">Contacto y reportes</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
