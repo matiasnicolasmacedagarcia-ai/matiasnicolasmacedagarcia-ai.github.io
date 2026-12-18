@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.slaptag.xr",
+      "sha256_cert_fingerprints": [
+        "9C:07:56:FC:A6:74:A9:14:00:13:78:EA:5B:9D:2F:49:C9:4E:1A:3E:34:BB:34:A7:0C:B6:D4:31:7E:84:70:1C"
+      ]
+    }
+  }
+]
